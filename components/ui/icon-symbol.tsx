@@ -1,11 +1,14 @@
 // Fallback for using MaterialIcons on Android and web.
 
-import MaterialIcons from '@expo/vector-icons/MaterialIcons';
-import { SymbolWeight, SymbolViewProps } from 'expo-symbols';
-import { ComponentProps } from 'react';
-import { OpaqueColorValue, type StyleProp, type TextStyle } from 'react-native';
+import MaterialIcons from "@expo/vector-icons/MaterialIcons";
+import { SymbolViewProps, SymbolWeight } from "expo-symbols";
+import { ComponentProps } from "react";
+import { OpaqueColorValue, type StyleProp, type TextStyle } from "react-native";
 
-type IconMapping = Record<SymbolViewProps['name'], ComponentProps<typeof MaterialIcons>['name']>;
+type IconMapping = Record<
+  SymbolViewProps["name"],
+  ComponentProps<typeof MaterialIcons>["name"]
+>;
 type IconSymbolName = keyof typeof MAPPING;
 
 /**
@@ -14,10 +17,42 @@ type IconSymbolName = keyof typeof MAPPING;
  * - see SF Symbols in the [SF Symbols](https://developer.apple.com/sf-symbols/) app.
  */
 const MAPPING = {
-  'house.fill': 'home',
-  'paperplane.fill': 'send',
-  'chevron.left.forwardslash.chevron.right': 'code',
-  'chevron.right': 'chevron-right',
+  // Navigation icons
+  "house.fill": "home",
+  "person.2.fill": "people",
+  "person.3.fill": "groups",
+  "stopwatch.fill": "timer",
+  "bag.fill": "shopping-bag",
+  "person.circle.fill": "account-circle",
+
+  // Action icons
+  "speaker.wave.3.fill": "volume-up",
+  speedometer: "speed",
+  timer: "timer",
+  "figure.walk": "directions-walk",
+  "figure.run": "directions-run",
+
+  // Utility icons
+  "bag.circle.fill": "shopping-bag",
+  "heart.text.square.fill": "favorite",
+  "waveform.path.ecg": "monitor-heart",
+  "bubble.left.and.bubble.right.fill": "forum",
+  "doc.text.fill": "description",
+  "envelope.fill": "mail",
+  "chart.bar.doc.horizontal.fill": "insert-chart",
+  "sportscourt.fill": "sports-basketball",
+  "cross.case.fill": "medical-services",
+  "arrow.triangle.2.circlepath": "sync",
+
+  // Header icons
+  "list.clipboard.fill": "assignment",
+
+  // System icons
+  "paperplane.fill": "send",
+  "chevron.left.forwardslash.chevron.right": "code",
+  "chevron.right": "chevron-right",
+  plus: "add",
+  xmark: "close",
 } as IconMapping;
 
 /**
@@ -37,5 +72,12 @@ export function IconSymbol({
   style?: StyleProp<TextStyle>;
   weight?: SymbolWeight;
 }) {
-  return <MaterialIcons color={color} size={size} name={MAPPING[name]} style={style} />;
+  return (
+    <MaterialIcons
+      color={color}
+      size={size}
+      name={MAPPING[name]}
+      style={style}
+    />
+  );
 }
